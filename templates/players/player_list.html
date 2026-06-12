@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Players | Football Stars{% endblock %}
+
+{% block content %}
+<h1>Player Catalog</h1>
+
+<div class="grid">
+    {% for player in players %}
+        {% include "players/player_card.html" %}
+    {% empty %}
+        <p>No players in the database.</p>
+    {% endfor %}
+</div>
+{% endblock %}

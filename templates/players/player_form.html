@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Add Player | Football Stars{% endblock %}
+
+{% block content %}
+<h1>Add New Player</h1>
+
+<form method="post" class="box">
+    {% csrf_token %}
+
+    <h2>Main Information</h2>
+    {{ player_form.as_p }}
+
+    <h2>Profile Information</h2>
+    {{ profile_form.as_p }}
+
+    <div class="actions">
+        <button type="submit">Save Player</button>
+        <a class="button secondary" href="{% url 'player_list' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

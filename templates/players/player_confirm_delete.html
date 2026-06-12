@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Player | Football Stars{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Delete {{ player.name }}?</h1>
+    <p class="intro">This action will remove the player from the database.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="danger" type="submit">Yes, delete</button>
+        <a class="button secondary" href="{% url 'player_detail' player.pk %}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

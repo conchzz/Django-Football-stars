@@ -1,0 +1,18 @@
+<div class="card">
+    {% if player.photo_url %}
+        <img class="preview" src="{{ player.photo_url }}" alt="{{ player.name }}">
+    {% else %}
+        <div class="preview number">#{{ player.shirt_number }}</div>
+    {% endif %}
+
+    <h2>{{ player.name }}</h2>
+    <p class="muted">{{ player.nationality }} | {{ player.club.name }}</p>
+
+    <p>
+        {% for position in player.positions.all %}
+            <span class="tag">{{ position.short_name }}</span>
+        {% endfor %}
+    </p>
+
+    <a class="button" href="{% url 'player_detail' player.pk %}">View Details</a>
+</div>

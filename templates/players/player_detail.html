@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ player.name }} | Football Stars{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>{{ player.name }}</h1>
+    <p class="intro">
+        {{ player.club.name }} | #{{ player.shirt_number }} | {{ player.get_status_display }}
+    </p>
+
+    <p>
+        {% for position in player.positions.all %}
+            <span class="tag">{{ position.name }}</span>
+        {% endfor %}
+    </p>
+
+    <table>
+        <tr><th>Nationality</th><td>{{ player.nationality }}</td></tr>
+        <tr><th>Birth date</th><td>{{ player.birth_date }}</td></tr>
+        <tr><th>Dominant foot</th><td>{{ player.get_dominant_foot_display }}</td></tr>
+        <tr><th>Market value</th><td>EUR {{ player.market_value }}M</td></tr>
+        <tr><th>Height</th><td>{{ player.profile.height_cm }} cm</td></tr>
+        <tr><th>Weight</th><td>{{ player.profile.weight_kg }} kg</td></tr>
+        <tr><th>Debut date</th><td>{{ player.profile.debut_date }}</td></tr>
+    </table>
+
+    <p>{{ player.profile.biography }}</p>
+
+    <div class="actions">
+        <a class="button" href="{% url 'player_list' %}">Back</a>
+        <a class="button danger" href="{% url 'player_delete' player.pk %}">Delete</a>
+    </div>
+</div>
+{% endblock %}
